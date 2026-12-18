@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HYPOTHESIS_PROFILE: ci
+  PYTHONUTF8: "1"
+
+jobs:
+  uji:
+    name: Uji (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: true
+
+      - name: Pasang dependensi dari berkas kunci
+        run: uv sync --locked
+
+      - name: Periksa gaya kode
+        run: |
+          uv run ruff check src tests
+          uv run ruff format --check src tests
+
+      - name: Periksa tipe statis
+        run: uv run mypy --strict src tests
+
+      - name: Jalankan uji unit dan uji properti
+        run: uv run pytest --cov=jejak_dana --cov-report=xml --cov-report=term
+
+      - name: Gerbang cakupan inti minimal 85 persen
+        run: uv run coverage report --include="*/jejak_dana/core/*" --fail-under=85
+
+      - name: Uji asap audit pada data contoh
+        run: uv run jejak-dana audit data/contoh --keluaran hasil-ci
+
+      - name: Kirim cakupan ke Codecov
+        if: matrix.os == 'ubuntu-latest'
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
+          files: coverage.xml
+          fail_ci_if_error: false
