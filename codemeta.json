@@ -1,0 +1,45 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "jejak-dana-publik",
+  "description": "Penyaring statistik untuk audit pengadaan publik dan penyaluran bantuan sosial: uji Benford digit pertama dan kedua, penyaring harga penawaran, dan deteksi kelompok penawar pada graf ko-penawaran. Hasilnya berupa prioritas pemeriksaan, bukan bukti kecurangan.",
+  "version": "1.0.0",
+  "dateCreated": "2026-12-17",
+  "dateModified": "2026-12-18",
+  "license": [
+    "https://spdx.org/licenses/Apache-2.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/badaruddin-arete/jejak-dana-publik",
+  "url": "https://badaruddin-arete.github.io/jejak-dana-publik/",
+  "issueTracker": "https://github.com/badaruddin-arete/jejak-dana-publik/issues",
+  "programmingLanguage": ["Python"],
+  "runtimePlatform": ["Python 3.13+"],
+  "operatingSystem": ["Windows", "Linux", "macOS"],
+  "softwareRequirements": ["duckdb>=1.4", "networkx>=3.5", "polars>=1.30", "rich>=14", "typer>=0.16"],
+  "keywords": ["audit", "pengadaan publik", "bantuan sosial", "hukum Benford", "kolusi tender", "analisis jaringan"],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0003-4546-5522",
+      "identifier": "https://orcid.org/0009-0003-4546-5522",
+      "givenName": "M.",
+      "familyName": "Badaruddin",
+      "alternateName": "badaruddin-arete"
+    }
+  ],
+  "copyrightHolder": {
+    "@type": "Person",
+    "@id": "https://orcid.org/0009-0003-4546-5522"
+  },
+  "copyrightYear": 2026,
+  "developmentStatus": "active",
+  "referencePublication": [
+    "https://doi.org/10.1080/02664760601004940",
+    "https://doi.org/10.1007/s00180-024-01463-8",
+    "https://doi.org/10.1038/s41598-019-47198-1",
+    "https://doi.org/10.1093/joclec/nhy006",
+    "https://doi.org/10.1007/s41109-022-00523-6",
+    "https://doi.org/10.1002/9781119203094"
+  ]
+}

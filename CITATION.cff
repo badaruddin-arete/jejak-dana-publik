@@ -1,0 +1,115 @@
+cff-version: 1.2.0
+message: >-
+  Jika perangkat lunak ini dipakai, mohon sitasi dengan metadata berikut.
+  Kode dilisensikan di bawah Apache-2.0 (LICENSE, NOTICE); dokumentasi,
+  data sintetis, dan diagram dilisensikan di bawah CC BY 4.0 (LICENSE-CONTENT).
+title: "jejak-dana-publik: Penyaring Statistik untuk Audit Pengadaan Publik dan Penyaluran Bantuan Sosial"
+abstract: >-
+  Pustaka dan antarmuka baris perintah Python untuk menyaring data pengadaan
+  publik dan penyaluran bantuan sosial sebelum pemeriksaan audit: uji hukum
+  Benford pada digit pertama dan kedua dengan MAD dan khi-kuadrat, penyaring
+  harga penawaran (koefisien variasi, jarak relatif, rasio terhadap HPS, dan
+  penawar tunggal), serta deteksi kelompok penawar pada graf ko-penawaran
+  dengan ukuran kohesi dan eksklusivitas. Hasilnya berupa prioritas
+  pemeriksaan, bukan bukti kecurangan. Seluruh data contoh bersifat simulasi.
+  Repositori memakai lisensi ganda: kode di bawah Apache-2.0, sedangkan
+  dokumentasi, data sintetis, dan diagram di bawah CC BY 4.0.
+type: software
+authors:
+  - family-names: Badaruddin
+    given-names: M.
+    alias: badaruddin-arete
+    orcid: "https://orcid.org/0009-0003-4546-5522"
+repository-code: "https://github.com/badaruddin-arete/jejak-dana-publik"
+url: "https://badaruddin-arete.github.io/jejak-dana-publik/"
+license: Apache-2.0
+version: 1.0.0
+date-released: "2026-12-18"
+keywords:
+  - audit
+  - pengadaan publik
+  - bantuan sosial
+  - hukum Benford
+  - kolusi tender
+  - analisis jaringan
+  - Python
+references:
+  - type: article
+    authors:
+      - family-names: Diekmann
+        given-names: Andreas
+    title: "Not the first digit! Using Benford's law to detect fraudulent scientific data"
+    journal: "Journal of Applied Statistics"
+    volume: 34
+    issue: 3
+    start: 321
+    end: 329
+    year: 2007
+    doi: 10.1080/02664760601004940
+  - type: article
+    authors:
+      - family-names: Kössler
+        given-names: Wolfgang
+      - family-names: Lenz
+        given-names: Hans-J.
+      - family-names: Wang
+        given-names: Xing D.
+    title: "Some new invariant sum tests and MAD tests for the assessment of Benford's law"
+    journal: "Computational Statistics"
+    volume: 39
+    issue: 7
+    start: 3779
+    end: 3800
+    year: 2024
+    doi: 10.1007/s00180-024-01463-8
+  - type: article
+    authors:
+      - family-names: Wachs
+        given-names: Johannes
+      - family-names: Kertész
+        given-names: János
+    title: "A network approach to cartel detection in public auction markets"
+    journal: "Scientific Reports"
+    volume: 9
+    year: 2019
+    doi: 10.1038/s41598-019-47198-1
+  - type: article
+    authors:
+      - family-names: Imhof
+        given-names: David
+      - family-names: Karagök
+        given-names: Yavuz
+      - family-names: Rutz
+        given-names: Samuel
+    title: "Screening for bid rigging—does it work?"
+    journal: "Journal of Competition Law & Economics"
+    volume: 14
+    issue: 2
+    start: 235
+    end: 261
+    year: 2018
+    doi: 10.1093/joclec/nhy006
+  - type: article
+    authors:
+      - family-names: Lyra
+        given-names: Marcelo S.
+      - family-names: Damásio
+        given-names: Bruno
+      - family-names: Pinheiro
+        given-names: Flávio L.
+      - family-names: Bacao
+        given-names: Fernando
+    title: "Fraud, corruption, and collusion in public procurement activities, a systematic literature review on data-driven methods"
+    journal: "Applied Network Science"
+    volume: 7
+    year: 2022
+    doi: 10.1007/s41109-022-00523-6
+  - type: book
+    authors:
+      - family-names: Nigrini
+        given-names: Mark J.
+    title: "Benford's Law: Applications for Forensic Accounting, Auditing, and Fraud Detection"
+    publisher:
+      name: "John Wiley & Sons"
+    year: 2012
+    doi: 10.1002/9781119203094
