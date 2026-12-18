@@ -1,0 +1,113 @@
+[project]
+name = "jejak-dana-publik"
+version = "1.0.0"
+description = "Penyaring statistik untuk audit pengadaan publik dan penyaluran bantuan sosial: uji Benford digit pertama dan kedua, penyaring harga penawaran, dan deteksi kelompok penawar pada graf ko-penawaran."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE-CONTENT", "NOTICE"]
+authors = [{ name = "M. Badaruddin" }]
+keywords = ["audit", "Benford", "pengadaan publik", "bantuan sosial", "kolusi tender", "graf"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: Indonesian",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+dependencies = [
+    "duckdb>=1.4",
+    "networkx>=3.5",
+    "polars>=1.30",
+    "rich>=14",
+    "typer>=0.16",
+]
+
+[project.urls]
+Repository = "https://github.com/badaruddin-arete/jejak-dana-publik"
+Dokumentasi = "https://badaruddin-arete.github.io/jejak-dana-publik/"
+
+[project.scripts]
+jejak-dana = "jejak_dana.adapters.cli:aplikasi"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.130",
+    "mypy>=1.16",
+    "pytest>=8.4",
+    "pytest-cov>=6.2",
+    "ruff>=0.12",
+    "types-networkx>=3.5",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jejak_dana"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "data/contoh", "docs/*.md", "README.md", "LICENSE", "LICENSE-CONTENT", "NOTICE", "CITATION.cff"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "RET", "PTH", "PL", "RUF",
+    "S", "BLE", "FBT", "PT", "ARG", "ERA", "T20", "TID", "TC", "PERF", "FURB", "D",
+]
+ignore = [
+    "D203", "D213", "D105", "D107",
+    "PLR2004",
+    "RUF001", "RUF002", "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S311", "S314", "D", "PLR2004", "FBT", "TID251"]
+"src/jejak_dana/adapters/**" = ["TID251"]
+"src/jejak_dana/__main__.py" = ["TID251"]
+# Typer membaca opsi dari parameter fungsi; nilai baku boolean dan banyak opsi adalah kontraknya.
+"src/jejak_dana/adapters/cli.py" = ["TID251", "FBT001", "FBT002", "PLR0913", "PLR0917"]
+# Templat HTML dan CSS: baris markup dibiarkan utuh agar mudah dibaca.
+"src/jejak_dana/adapters/{situs,gaya}.py" = ["TID251", "E501"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"duckdb".msg = "Inti harus murni: DuckDB hanya boleh dipakai di jejak_dana.adapters."
+"polars".msg = "Inti harus murni: Polars hanya boleh dipakai di jejak_dana.adapters."
+"typer".msg = "Inti harus murni: Typer hanya boleh dipakai di jejak_dana.adapters."
+"rich".msg = "Inti harus murni: Rich hanya boleh dipakai di jejak_dana.adapters."
+"jejak_dana.adapters".msg = "Inti tidak boleh bergantung pada lapisan adaptor."
+
+[tool.ruff.lint.isort]
+known-first-party = ["jejak_dana"]
+
+[tool.mypy]
+strict = true
+python_version = "3.13"
+mypy_path = "src"
+packages = ["jejak_dana"]
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+xfail_strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["jejak_dana"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise AssertionError", "assert_never\\("]

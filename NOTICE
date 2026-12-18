@@ -1,0 +1,13 @@
+jejak-dana-publik
+Copyright 2026 M. Badaruddin
+
+Produk ini dikembangkan oleh M. Badaruddin (https://github.com/badaruddin-arete,
+ORCID https://orcid.org/0009-0003-4546-5522).
+
+Kode sumber dilisensikan di bawah Apache License, Version 2.0 (berkas LICENSE).
+Dokumentasi, data sintetis, dan diagram dilisensikan di bawah Creative Commons
+Attribution 4.0 International (berkas LICENSE-CONTENT).
+
+Dependensi pihak ketiga (DuckDB, Polars, NetworkX, Typer, Rich, serta alat
+pengembangan Hypothesis, pytest, Ruff, dan mypy) tidak didistribusikan di dalam
+repositori ini. Setiap dependensi tetap tunduk pada lisensinya masing-masing.
