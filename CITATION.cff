@@ -24,6 +24,7 @@ repository-code: "https://github.com/badaruddin-arete/jejak-dana-publik"
 url: "https://badaruddin-arete.github.io/jejak-dana-publik/"
 license: Apache-2.0
 version: 1.0.0
+doi: "10.5281/zenodo.25375694"
 date-released: "2026-12-18"
 keywords:
   - audit

@@ -12,6 +12,7 @@
   ],
   "codeRepository": "https://github.com/badaruddin-arete/jejak-dana-publik",
   "url": "https://badaruddin-arete.github.io/jejak-dana-publik/",
+  "identifier": "https://doi.org/10.5281/zenodo.25375694",
   "issueTracker": "https://github.com/badaruddin-arete/jejak-dana-publik/issues",
   "programmingLanguage": ["Python"],
   "runtimePlatform": ["Python 3.13+"],
